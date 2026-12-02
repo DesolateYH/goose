@@ -2016,12 +2016,6 @@ export const zLocalInferenceSamplingConfig = z.union([
     })
 ]);
 
-export const zLocalInferenceToolCallingMode = z.enum([
-    'auto',
-    'force_native',
-    'force_emulated'
-]);
-
 export const zLocalInferenceChatTemplate = z.union([
     z.object({
         type: z.literal('embedded')
@@ -2057,7 +2051,6 @@ export const zLocalInferenceModelSettingsDto = z.object({
     useMlock: z.boolean(),
     flashAttention: z.boolean().nullish(),
     nThreads: z.int().nullish(),
-    toolCalling: zLocalInferenceToolCallingMode.optional().default('auto'),
     chatTemplate: zLocalInferenceChatTemplate.optional().default({ type: 'embedded' }),
     enableThinking: z.boolean(),
     visionCapable: z.boolean(),
