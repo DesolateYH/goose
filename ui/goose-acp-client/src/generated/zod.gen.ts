@@ -2021,10 +2021,6 @@ export const zLocalInferenceChatTemplate = z.union([
         type: z.literal('embedded')
     }),
     z.object({
-        type: z.literal('builtin'),
-        name: z.string()
-    }),
-    z.object({
         type: z.literal('custom_inline'),
         template: z.string()
     })
@@ -2046,11 +2042,6 @@ export const zLocalInferenceModelSettingsDto = z.object({
     repeatLastN: z.int(),
     frequencyPenalty: z.number(),
     presencePenalty: z.number(),
-    nBatch: z.int().gte(0).nullish(),
-    nGpuLayers: z.int().gte(0).nullish(),
-    useMlock: z.boolean(),
-    flashAttention: z.boolean().nullish(),
-    nThreads: z.int().nullish(),
     chatTemplate: zLocalInferenceChatTemplate.optional().default({ type: 'embedded' }),
     enableThinking: z.boolean(),
     visionCapable: z.boolean(),
@@ -2214,15 +2205,6 @@ export const zLocalInferenceHuggingFaceRepoVariantsResponse_unstable = z.object(
     availableMemoryBytes: z.int().gte(0),
     downloadedQuants: z.array(z.string()),
     downloadedVariants: z.array(z.string())
-});
-
-/**
- * List built-in chat templates for local inference.
- */
-export const zLocalInferenceBuiltinChatTemplatesListRequest_unstable = z.record(z.string(), z.unknown());
-
-export const zLocalInferenceBuiltinChatTemplatesListResponse_unstable = z.object({
-    templates: z.array(z.string())
 });
 
 /**
@@ -2462,8 +2444,7 @@ export const zExtRequest = z.object({
             zLocalInferenceModelSettingsReadRequest_unstable,
             zLocalInferenceModelSettingsUpdateRequest_unstable,
             zLocalInferenceHuggingFaceSearchRequest_unstable,
-            zLocalInferenceHuggingFaceRepoVariantsRequest_unstable,
-            zLocalInferenceBuiltinChatTemplatesListRequest_unstable
+            zLocalInferenceHuggingFaceRepoVariantsRequest_unstable
         ]),
         z.record(z.string(), z.unknown())
     ]).nullish()
@@ -2549,8 +2530,7 @@ export const zExtResponse = z.union([
                 zLocalInferenceModelSettingsReadResponse_unstable,
                 zLocalInferenceModelSettingsUpdateResponse_unstable,
                 zLocalInferenceHuggingFaceSearchResponse_unstable,
-                zLocalInferenceHuggingFaceRepoVariantsResponse_unstable,
-                zLocalInferenceBuiltinChatTemplatesListResponse_unstable
+                zLocalInferenceHuggingFaceRepoVariantsResponse_unstable
             ]),
             z.unknown()
         ]).optional()
